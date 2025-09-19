@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mat Toolkit</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Mat Toolkit</h1>
+    <div class="controls">
+      <select id="lang">
+        <option value="es" selected>ES</option>
+        <option value="en">EN</option>
+      </select>
+      <button id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <nav>
+    <button data-view="graph">Gráficas</button>
+    <button data-view="math">Matemáticas</button>
+    <button data-view="physics">Física</button>
+    <button data-view="algebra">Álgebra</button>
+    <button data-view="geometry">Geometría</button>
+    <button data-view="stats">Estadística</button>
+    <button data-view="ocr">OCR</button>
+    <button data-view="nl">Lenguaje Natural</button>
+    <button data-view="qa">Preguntas</button>
+    <button data-view="history">Historial</button>
+  </nav>
+
+  <main>
+    <section id="view-home" class="view active">
+      <h2>Inicio</h2>
+      <div class="grid">
+        <button class="card" data-view-link="graph">Gráficas</button>
+        <button class="card" data-view-link="math">Matemáticas</button>
+        <button class="card" data-view-link="physics">Física</button>
+        <button class="card" data-view-link="algebra">Álgebra</button>
+        <button class="card" data-view-link="geometry">Geometría</button>
+        <button class="card" data-view-link="stats">Estadística</button>
+        <button class="card" data-view-link="ocr">OCR</button>
+        <button class="card" data-view-link="nl">Lenguaje Natural</button>
+        <button class="card" data-view-link="qa">Preguntas</button>
+        <button class="card" data-view-link="history">Historial</button>
+      </div>
+      <h3>Historial reciente</h3>
+      <pre id="home-history"></pre>
+    </section>
+    <section id="view-graph" class="view">
+      <h2>Calculadora Gráfica</h2>
+      <textarea id="graph-functions" placeholder="sin(x); x^2 - 3x + 1"></textarea>
+      <div class="row">
+        <label>xmin <input id="graph-xmin" type="number" value="-10"></label>
+        <label>xmax <input id="graph-xmax" type="number" value="10"></label>
+      </div>
+      <div class="row">
+        <button id="btn-plot">Graficar</button>
+        <button id="btn-save">Guardar PNG</button>
+        <button id="btn-export-graph">Exportar PDF</button>
+      </div>
+      <img id="graph-img" alt="preview" />
+    </section>
+
+    <section id="view-math" class="view">
+      <h2>Matemáticas</h2>
+      <input id="math-expr" placeholder="expresión, p.ej. sin(x)*x^2" />
+      <div class="row">
+        <button data-op="evaluate">Evaluar</button>
+        <button data-op="derivative">Derivada</button>
+        <button data-op="integral">Integral</button>
+        <button data-op="roots">Raíces</button>
+        <button id="math-export">Exportar PDF</button>
+      </div>
+      <div class="row">
+        <select id="math-explain-op">
+          <option value="simplify">Explicar (simplificar)</option>
+          <option value="derivative">Explicar (derivada)</option>
+          <option value="integral">Explicar (integral)</option>
+          <option value="algebra_equation">Explicar (ecuación)</option>
+        </select>
+        <button id="math-explain">Explicar</button>
+      </div>
+      <pre id="math-output"></pre>
+      <pre id="math-steps" style="margin-top:8px"></pre>
+      <img id="math-preview" alt="preview" />
+    </section>
+
+    <section id="view-physics" class="view">
+      <h2>Física</h2>
+      <label>Fórmula
+        <select id="phys-formula"></select>
+      </label>
+      <label>Objetivo <input id="phys-target" placeholder="F" /></label>
+      <textarea id="phys-assign" placeholder="m=5; a=2"></textarea>
+      <div class="row">
+        <label><input type="checkbox" id="phys-use-units" /> Usar unidades</label>
+        <input id="phys-target-unit" placeholder="unidad objetivo (opcional, ej. N)" />
+      </div>
+      <div class="row">
+        <small>Con unidades: m=500 g; a=72 km/h</small>
+      </div>
+      <button id="phys-solve">Resolver</button>
+      <button id="phys-export">Exportar PDF</button>
+      <pre id="phys-output"></pre>
+    </section>
+
+    <section id="view-algebra" class="view">
+      <h2>Álgebra (Sistemas)</h2>
+      <input id="alg-vars" placeholder="variables (ej: x,y)" />
+      <textarea id="alg-eqs" placeholder="2*x+3*y=5; x-y=1"></textarea>
+      <button id="alg-solve">Resolver sistema</button>
+      <button id="alg-export">Exportar PDF</button>
+      <pre id="alg-output"></pre>
+    </section>
+
+    <section id="view-geometry" class="view">
+      <h2>Geometría</h2>
+      <div class="row">
+        <select id="geo-shape">
+          <option value="circle">Círculo (r)</option>
+          <option value="rectangle">Rectángulo (w,h)</option>
+          <option value="triangle">Triángulo (b,h)</option>
+          <option value="sphere">Esfera (r)</option>
+          <option value="cylinder">Cilindro (r,h)</option>
+          <option value="cube">Cubo (a)</option>
+        </select>
+        <input id="geo-params" placeholder='parámetros JSON, ej: {"r": 3}' />
+      </div>
+      <div class="row">
+        <button id="geo-area">Área</button>
+        <button id="geo-volume">Volumen</button>
+        <button id="geo-export">Exportar PDF</button>
+      </div>
+      <pre id="geo-output"></pre>
+    </section>
+
+    <section id="view-stats" class="view">
+      <h2>Estadística</h2>
+      <textarea id="stats-data" placeholder="datos, ej: 1,2,3,4,5"></textarea>
+      <button id="stats-summary">Resumen</button>
+      <div class="row">
+        <input id="linreg-x" placeholder="x: 1,2,3" />
+        <input id="linreg-y" placeholder="y: 2,4,5" />
+        <button id="stats-linreg">Regresión lineal</button>
+        <button id="stats-export">Exportar PDF</button>
+      </div>
+      <pre id="stats-output"></pre>
+    </section>
+
+    <section id="view-ocr" class="view">
+      <h2>OCR</h2>
+      <div class="row">
+        <input type="file" id="ocr-file" accept="image/*" />
+        <button id="ocr-run">Extraer</button>
+      </div>
+      <div class="camera">
+        <video id="ocr-video" autoplay playsinline muted></video>
+        <div class="row">
+          <button id="ocr-start-camera">Encender cámara</button>
+          <button id="ocr-capture">Capturar y extraer</button>
+        </div>
+      </div>
+      <pre id="ocr-output"></pre>
+    </section>
+
+    <section id="view-nl" class="view">
+      <h2>Lenguaje Natural</h2>
+      <input id="nl-query" placeholder="resuélveme el tiro parabólico..." />
+      <button id="nl-run">Resolver</button>
+      <pre id="nl-output"></pre>
+    </section>
+
+    <section id="view-qa" class="view">
+      <h2>Preguntas y Respuestas</h2>
+      <input id="qa-q" placeholder="¿Qué es un número primo? / What is a prime number?" />
+      <div class="row">
+        <select id="qa-lang">
+          <option value="es" selected>ES</option>
+          <option value="en">EN</option>
+        </select>
+        <button id="qa-ask">Preguntar</button>
+      </div>
+      <pre id="qa-a"></pre>
+    </section>
+
+    <section id="view-history" class="view">
+      <h2>Historial</h2>
+      <button id="hist-refresh">Actualizar</button>
+      <button id="hist-export">Exportar PDF</button>
+      <pre id="hist-list"></pre>
+      <h3>Editar</h3>
+      <input id="hist-uid" placeholder="uid" />
+      <input id="hist-tags" placeholder="tags (coma)" />
+      <input id="hist-notes" placeholder="notas" />
+      <button id="hist-edit">Guardar cambios</button>
+    </section>
+
+    <section id="view-settings" class="view">
+      <h2>Ajustes</h2>
+      <div class="row">
+        <label>Idioma
+          <select id="settings-lang">
+            <option value="es">ES</option>
+            <option value="en">EN</option>
+          </select>
+        </label>
+        <button id="settings-theme">Alternar tema</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom-nav">
+    <button id="nav-home" title="Inicio" aria-label="Inicio">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M10.5 3.5 3 10h2v9h5v-5h4v5h5v-9h2l-7.5-6.5a1 1 0 0 0-1.3 0z"/></svg>
+    </button>
+    <button id="nav-camera" title="Cámara" aria-label="Cámara">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M9 4l2-2h2l2 2h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5zm3 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-2.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+    </button>
+    <button id="nav-settings" title="Ajustes" aria-label="Ajustes">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm9.4 3l-2-.7a7.8 7.8 0 0 0-.6-1.3l1.1-1.8-1.4-1.4-1.8 1.1c-.4-.2-.9-.5-1.3-.6L14 2.6h-2L11.3 4a7.8 7.8 0 0 0-1.3.6L8.2 3.5 6.8 4.9 8 6.7c-.2.4-.5.9-.6 1.3L4.6 9l-.2 2 1.8.7c.1.5.3.9.6 1.3l-1.1 1.8 1.4 1.4 1.8-1.1c.4.2.8.4 1.3.6l.7 2h2l.7-2c.5-.1.9-.3 1.3-.6l1.8 1.1 1.4-1.4-1.1-1.8c.2-.4.4-.8.6-1.3l2-.7.2-2z"/></svg>
+    </button>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
+
